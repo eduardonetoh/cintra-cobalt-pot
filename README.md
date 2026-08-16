@@ -1,4 +1,4 @@
-# Cintra IT — Cobalt + POT no mesmo container Railway v1.0.1
+# Cintra IT — Cobalt + POT no mesmo container Railway v1.0.2
 
 Pacote de implantação para testar YouTube com Cobalt 11.7.1 e POT 1.3.1 no mesmo serviço.
 
@@ -37,11 +37,20 @@ Segredos mostrados em screenshots devem ser rotacionados.
 ## Limite
 Mesmo com Cobalt e POT no mesmo container, o YouTube ainda pode bloquear o IP/ASN de datacenter. Se `error.api.youtube.login` continuar, o próximo ponto é a rede de saída, não o WordPress.
 
-Deploy Railway v1.0.1
-
 ## Correção v1.0.1
 
 Removidos os dois `RUN --mount=type=cache` do Dockerfile porque o Metal Builder
 do Railway exige um `cacheKey` específico no `id` e recusava o Dockerfile antes
 de iniciar o build. Os caches afetavam apenas velocidade de compilação; não
 alteram o funcionamento do Cobalt ou do POT.
+
+## Correção v1.0.2
+
+O supervisor agora inicia cada processo no diretório correto:
+
+- POT: `cwd=/app/pot`
+- Cobalt: `cwd=/app/cobalt`
+
+Isso corrige o erro `no package root found` do `@imput/version-info`, causado por
+iniciar `/app/cobalt/src/cobalt` enquanto o processo ainda tinha `/app` como
+diretório de trabalho.

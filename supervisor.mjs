@@ -6,9 +6,13 @@ const potUrl = `http://127.0.0.1:${potPort}`;
 process.env.YOUTUBE_SESSION_SERVER ||= potUrl;
 process.env.YOUTUBE_SESSION_INNERTUBE_CLIENT ||= "WEB_EMBEDDED";
 
-function spawnNode(name, args) {
-  console.log(`[cintra] iniciando ${name}: ${args.join(" ")}`);
-  return spawn(process.execPath, args, { env: process.env, stdio: "inherit" });
+function spawnNode(name, args, cwd) {
+  console.log(`[cintra] iniciando ${name}: ${args.join(" ")} (cwd=${cwd})`);
+  return spawn(process.execPath, args, {
+    env: process.env,
+    stdio: "inherit",
+    cwd
+  });
 }
 
 async function waitForPot(timeoutMs = 90000) {
@@ -36,7 +40,11 @@ async function logIp() {
   }
 }
 
-const pot = spawnNode("POT", ["/app/pot/build/main.js", "--port", potPort]);
+const pot = spawnNode(
+  "POT",
+  ["/app/pot/build/main.js", "--port", potPort],
+  "/app/pot"
+);
 let cobalt = null;
 let stopping = false;
 
@@ -56,7 +64,11 @@ try {
   await waitForPot();
   await logIp();
   console.log(`[cintra] YOUTUBE_SESSION_SERVER=${process.env.YOUTUBE_SESSION_SERVER}`);
-  cobalt = spawnNode("Cobalt", ["/app/cobalt/src/cobalt"]);
+  cobalt = spawnNode(
+    "Cobalt",
+    ["/app/cobalt/src/cobalt"],
+    "/app/cobalt"
+  );
 
   pot.on("exit", (code, signal) => {
     if (!stopping) {
