@@ -1,0 +1,38 @@
+# Cintra IT — Cobalt + POT no mesmo container Railway
+
+Pacote de implantação para testar YouTube com Cobalt 11.7.1 e POT 1.3.1 no mesmo serviço.
+
+## O que muda
+- Cobalt e POT passam a compartilhar o mesmo container e saída de rede.
+- POT roda em `127.0.0.1:4416`.
+- O Cobalt é patchado para usar `poToken + visitor_data` em todas as qualidades quando `YOUTUBE_SESSION_SERVER` estiver definido.
+- O supervisor aguarda `/ping` do POT antes de iniciar o Cobalt.
+- O startup registra o IP público do container.
+
+## Implantação
+1. Crie um repositório GitHub novo e envie todos os arquivos deste pacote.
+2. No Railway, crie um NOVO serviço a partir desse repositório.
+3. Gere um domínio para a porta 8080.
+4. Copie as variáveis do Cobalt atual e ajuste `API_URL` para o novo domínio.
+5. Defina:
+   - `YOUTUBE_SESSION_SERVER=http://127.0.0.1:4416`
+   - `YOUTUBE_SESSION_INNERTUBE_CLIENT=WEB_EMBEDDED`
+6. NÃO defina `CUSTOM_INNERTUBE_CLIENT=ANDROID`.
+7. Faça deploy e confira os logs.
+8. Só depois de validar YouTube, altere a URL do Cobalt no plugin WordPress.
+
+## Logs esperados
+- POT iniciado na porta 4416.
+- `[cintra] POT pronto ...`
+- `[cintra] IP público compartilhado do container: ...`
+- Cobalt carregando `poToken & visitor_data`.
+
+## Testes
+Teste 360p, 480p, 720p, 1080p e 2160p (em vídeo realmente 4K), além de TikTok, Instagram e Facebook.
+
+## Segurança
+Não grave `TURNSTILE_SECRET`, `JWT_SECRET` ou `API_KEY_URL` real no GitHub.
+Segredos mostrados em screenshots devem ser rotacionados.
+
+## Limite
+Mesmo com Cobalt e POT no mesmo container, o YouTube ainda pode bloquear o IP/ASN de datacenter. Se `error.api.youtube.login` continuar, o próximo ponto é a rede de saída, não o WordPress.
