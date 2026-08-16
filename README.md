@@ -1,4 +1,4 @@
-# Cintra IT — Cobalt + POT no mesmo container Railway v1.0.2
+# Cintra IT — Cobalt + POT no mesmo container Railway v1.0.3
 
 Pacote de implantação para testar YouTube com Cobalt 11.7.1 e POT 1.3.1 no mesmo serviço.
 
@@ -54,3 +54,27 @@ O supervisor agora inicia cada processo no diretório correto:
 Isso corrige o erro `no package root found` do `@imput/version-info`, causado por
 iniciar `/app/cobalt/src/cobalt` enquanto o processo ainda tinha `/app` como
 diretório de trabalho.
+
+
+## Diagnóstico v1.0.3
+
+Esta versão mantém o POT forçado para todas as qualidades e adiciona logs
+seguros para identificar a resposta real do YouTube.
+
+Procure no Railway por:
+
+`[cintra][youtube][getBasicInfo-error]`
+
+ou:
+
+`[cintra][youtube][playability]`
+
+O diagnóstico registra somente ID do vídeo, cliente Innertube, uso da sessão,
+status, reason, errorReason e subreason. Não registra poToken, cookies ou URLs
+de mídia neste novo bloco de diagnóstico.
+
+Configuração recomendada:
+
+`YOUTUBE_SESSION_SERVER=http://127.0.0.1:4416`
+
+`YOUTUBE_SESSION_INNERTUBE_CLIENT=WEB_EMBEDDED`
