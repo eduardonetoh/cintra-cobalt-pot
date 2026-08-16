@@ -8,7 +8,7 @@ COPY patch-cobalt.py /tmp/patch-cobalt.py
 WORKDIR /src/cobalt
 RUN python3 /tmp/patch-cobalt.py
 RUN corepack enable
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile
+RUN pnpm install --prod --frozen-lockfile
 RUN pnpm deploy --filter=@imput/cobalt-api --prod /out/cobalt && cp -a /src/cobalt/.git /out/cobalt/.git
 
 FROM node:24-bookworm-slim AS pot-build
@@ -16,7 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 WORKDIR /src
 RUN git clone --branch 1.3.1 --depth 1 https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git pot
 WORKDIR /src/pot/server
-RUN --mount=type=cache,id=npm,target=/root/.npm npm ci --no-audit --no-fund && npx tsc && npm prune --omit=dev --no-audit --no-fund
+RUN npm ci --no-audit --no-fund && npx tsc && npm prune --omit=dev --no-audit --no-fund
 
 FROM node:24-bookworm-slim AS runtime
 ENV NODE_ENV=production
