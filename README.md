@@ -37,6 +37,8 @@ Segredos mostrados em screenshots devem ser rotacionados.
 ## Limite
 Mesmo com Cobalt e POT no mesmo container, o YouTube ainda pode bloquear o IP/ASN de datacenter. Se `error.api.youtube.login` continuar, o próximo ponto é a rede de saída, não o WordPress.
 
+Deploy Railway v1.0.1
+
 ## Correção v1.0.1
 
 Removidos os dois `RUN --mount=type=cache` do Dockerfile porque o Metal Builder
